@@ -1,0 +1,28 @@
+# 복사해서 사용: cp config.example.yaml config.yaml
+
+mode: paper            # paper | demo | testnet | live
+i_understand_live_risk: false   # live 모드를 쓰려면 true
+
+interval: "240"        # 봉 단위(분): 60, 120, 240, 360, 720, D
+top_n: 20              # symbols 가 비어 있으면 24h 거래대금 상위 N 개
+symbols: []            # 직접 지정 예: [SOLUSDT, DOGEUSDT, XRPUSDT]
+exclude: [BTCUSDT, ETHUSDT, USDCUSDT]   # 알트만 거래
+
+max_positions: 5       # 동시에 보유할 최대 심볼 수
+exchange_leverage: 5   # 거래소에 설정할 레버리지 (증거금용, 실제 노출은 max_leverage 로 제한)
+halt_drawdown: 0.30    # 최고 자산 대비 30% 하락 시 신규 진입 중지
+fee: 0.00055           # 테이커 수수료
+paper_equity: 1000     # paper 모드 시작 자금 (USDT)
+close_delay_sec: 10    # 봉 마감 후 몇 초 뒤에 판단할지
+
+strategy:
+  midline_length: 200
+  pivot_length: 7
+  band_width: 3.0
+  entry_on_flip: true          # 추세전환(밴드 돌파)에 진입
+  entry_on_continuation: true  # 무포지션일 때 ▲/▼ 신호로 진입
+  pyramid_max: 2               # 같은 추세에서 ▲/▼ 신호로 추가진입 횟수
+  risk_per_trade: 0.01         # 진입 1회당 자산의 1% 위험 (손절가까지 거리 기준)
+  max_leverage: 3.0            # 심볼 1개 명목가치 상한 = 자산 x 3
+  stop_buffer: 0.003           # 반대 밴드에서 0.3% 바깥에 안전손절
+  allow_short: true

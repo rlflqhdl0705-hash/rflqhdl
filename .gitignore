@@ -1,0 +1,9 @@
+.env
+config.yaml
+state.json
+paper_state.json
+logs/
+data/
+__pycache__/
+*.pyc
+.venv/
